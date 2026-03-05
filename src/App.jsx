@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import { CryptoProvider } from "./context/CryptoContext";
 import Home from "./pages/Home";
 import Analysis from "./pages/Analysis";
+// import Settings from "./pages/Settings"; // Remove if file doesn't exist
 
 function App() {
   return (
@@ -13,18 +14,16 @@ function App() {
           </h1>
 
           <div className="flex gap-6">
-            <Link to="/" className="hover:text-cyan-400">
-              Market
-            </Link>
-            <Link to="/analysis" className="hover:text-cyan-400">
-              Analysis
-            </Link>
+            <Link to="/" className="hover:text-cyan-400">Market</Link>
+            <Link to="/analysis" className="hover:text-cyan-400">Analysis</Link>
+            {/* <Link to="/settings" className="hover:text-cyan-400">Settings</Link> */}
           </div>
         </nav>
 
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/analysis" element={<Analysis />} />
+          {/* <Route path="/settings" element={<Settings />} /> */}
         </Routes>
       </Router>
     </CryptoProvider>
